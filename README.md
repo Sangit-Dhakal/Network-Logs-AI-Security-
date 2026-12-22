@@ -83,7 +83,7 @@ you can stop and resume without losing your place.
       `docs/04-features-and-model.md`.
 - [ ] **Session 7 — Report and GitHub.** Fill in `report_template.md`
       with your real numbers, remove private details, and publish.
-      Then use `cv_bullet_worksheet.md` to write your CV bullet.
+      Then write your CV bullet from your real numbers.
 
 ## Exact run order
 
@@ -130,5 +130,4 @@ src/     The three Python scripts, commented in plain language
 data/    Your logs and feature CSVs (raw logs stay out of GitHub)
 results/ Metrics file and chart produced by train_model.py
 report_template.md       Fill-in technical report
-cv_bullet_worksheet.md   Turn your real numbers into a CV bullet
 ```
