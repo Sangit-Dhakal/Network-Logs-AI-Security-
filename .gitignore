@@ -1,0 +1,18 @@
+# Raw evidence can contain private details. Keep it out of GitHub.
+*.pcap
+*.pcapng
+auth.log
+*.log
+data/raw/
+data/tshark.csv
+data/features.csv
+
+# Python environment and caches
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Local results you have not reviewed yet
+# (Remove this line if you want to publish results/metrics.txt and the chart.)
+# results/
