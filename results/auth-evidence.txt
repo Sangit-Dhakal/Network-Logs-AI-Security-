@@ -1,0 +1,16 @@
+Selected real sshd lines from the 22 December 2026 lab log.
+Raw auth.log is not published.
+
+Accepted normal logins from Kali 192.168.126.135:
+Dec 22 13:41:04 client sshd[3151]: Accepted password for ugra-client from 192.168.126.135 port 39082 ssh2
+Dec 22 13:41:40 client sshd[3249]: Accepted password for ugra-client from 192.168.126.135 port 44190 ssh2
+Dec 22 17:16:36 client sshd[2575]: Accepted password for ugra-client from 192.168.126.135 port 41558 ssh2
+
+Ordinary failed attempts before the 17:16 login:
+Dec 22 17:15:23 client sshd[2571]: Failed password for ugra-client from 192.168.126.135 port 59430 ssh2
+Dec 22 17:15:34 client sshd[2571]: message repeated 2 times: [ Failed password for ugra-client from 192.168.126.135 port 59430 ssh2]
+
+Fake-user failed-login exercise:
+First: Dec 22 19:50:44 client sshd[3024]: Failed password for invalid user labtest from 192.168.126.135 port 51024 ssh2
+Last:  Dec 22 19:57:56 client sshd[3205]: Failed password for invalid user labtest from 192.168.126.135 port 47258 ssh2
+Count: 91 fake-user failures (1 test attempt + 6 rounds of 15)

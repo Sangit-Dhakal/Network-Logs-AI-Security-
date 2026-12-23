@@ -34,8 +34,16 @@ from pathlib import Path
 #       from 192.168.56.10 port 51234 ssh2
 # We only need three things from each line: the time, whether the
 # login failed or succeeded, and the source IP address.
-FAILED_RE = re.compile(r"Failed password for .* from (\d+\.\d+\.\d+\.\d+)")
-ACCEPTED_RE = re.compile(r"Accepted password for .* from (\d+\.\d+\.\d+\.\d+)")
+# Match real sshd lines only. A sudo command that greps auth.log can
+# contain the words "Failed password" without being a login event.
+# Syslog may also compress repeats into "message repeated N times".
+FAILED_RE = re.compile(
+    r"sshd\[\d+\]: (?:message repeated (\d+) times: \[ )?"
+    r"Failed password for .* from (\d+\.\d+\.\d+\.\d+)"
+)
+ACCEPTED_RE = re.compile(
+    r"sshd\[\d+\]: Accepted password for .* from (\d+\.\d+\.\d+\.\d+)"
+)
 
 # The classic log timestamp has no year ("Dec 22 11:20:40"), so the
 # year is supplied with --year. Some systems use ISO timestamps
@@ -85,14 +93,20 @@ def read_auth_log(path, year, windows):
             minute = parse_log_minute(line, year)
             if minute is None:
                 continue
-            ip = (failed or accepted).group(1)
+            if failed:
+                ip = failed.group(2)
+                repeats = int(failed.group(1) or 0)
+                count = repeats if repeats else 1
+            else:
+                ip = accepted.group(1)
+                count = 1
             window = windows[(minute, ip)]
             if failed:
-                window["failed_logins"] += 1
+                window["failed_logins"] += count
             else:
-                window["successful_logins"] += 1
-            window["login_attempts"] += 1
-            counted += 1
+                window["successful_logins"] += count
+            window["login_attempts"] += count
+            counted += count
     return counted
 
 

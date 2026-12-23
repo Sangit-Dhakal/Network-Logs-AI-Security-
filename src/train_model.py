@@ -12,7 +12,8 @@ Usage (from the project top folder):
     python src/train_model.py --input data/sample_features.csv
     python src/train_model.py --input data/features.csv
 
-Outputs: results/metrics.txt and results/anomaly_scores.png
+Outputs: results/metrics.txt, results/anomaly_scores.png,
+and results/anomaly_scores.svg
 """
 
 import argparse
@@ -257,7 +258,10 @@ def main():
     fig.tight_layout()
     chart_path = results_dir / "anomaly_scores.png"
     fig.savefig(chart_path, dpi=150)
-    print(f"\nSaved {results_dir / 'metrics.txt'} and {chart_path}.")
+    svg_path = results_dir / "anomaly_scores.svg"
+    fig.savefig(svg_path)
+    print(f"\nSaved {results_dir / 'metrics.txt'}, {chart_path}, "
+          f"and {svg_path}.")
 
 
 if __name__ == "__main__":

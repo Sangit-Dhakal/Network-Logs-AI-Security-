@@ -1,0 +1,16 @@
+Network logs anomaly detection -- results
+Input file: data/features-labelled.csv
+Windows: 32 total (18 normal, 14 attack)
+Evaluation: held-out test set (10 of 32 windows; model trained on normal windows from the remaining data)
+Model setting: contamination=0.05 (expected share of unusual minutes; sets the flagging threshold)
+Rule baseline: unique_dst_ports > 20 or failed_logins > 10 in a minute
+
+Detector               Precision   Recall     F1  False pos.  Attacks caught
+----------------------------------------------------------------------------
+Isolation Forest            0.50     0.25   0.33           1          1 of 4
+Rule baseline               1.00     0.50   0.67           0          2 of 4
+
+Isolation Forest: TP=1 FP=1 FN=3 TN=5
+Rule baseline: TP=2 FP=0 FN=2 TN=6
+
+How to read this: precision = flagged windows that really were attacks; recall = real attacks that were flagged; false positives = normal windows wrongly flagged (each one is analyst work).
