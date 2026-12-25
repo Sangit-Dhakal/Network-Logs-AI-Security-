@@ -1,0 +1,63 @@
+# SYNTHETIC SAMPLE LOG - created for SkillMe Week 1 demonstration.
+# NOT a real server log. The pattern mirrors Sangit's real 22 Dec 2026
+# two-VM lab (Kali 192.168.126.135 -> Ubuntu 192.168.126.132, fake user
+# 'labtest', 15 failed logins per round). Web 404 lines are invented to
+# demonstrate the scanning detector. Real selected lab lines are in
+# real-auth-evidence.log - raw auth.log is not published.
+
+Dec 22 13:41:04 client sshd[3151]: Accepted password for ugra-client from 192.168.126.135 port 39082 ssh2
+192.168.126.135 - - [22/Dec/2026:13:42:10 +0545] "GET / HTTP/1.1" 200 612
+192.168.126.140 - - [22/Dec/2026:13:43:02 +0545] "GET /index.html HTTP/1.1" 200 1024
+192.168.126.140 - - [22/Dec/2026:13:43:20 +0545] "GET /favicon.ico HTTP/1.1" 404 153
+Dec 22 17:15:23 client sshd[2571]: Failed password for ugra-client from 192.168.126.135 port 59430 ssh2
+Dec 22 17:15:34 client sshd[2571]: message repeated 2 times: [ Failed password for ugra-client from 192.168.126.135 port 59430 ssh2]
+Dec 22 17:16:36 client sshd[2575]: Accepted password for ugra-client from 192.168.126.135 port 41558 ssh2
+Dec 22 19:50:44 client sshd[3024]: Failed password for invalid user labtest from 192.168.126.135 port 51024 ssh2
+Dec 22 19:51:10 client sshd[3100]: Failed password for invalid user labtest from 192.168.126.135 port 51100 ssh2
+Dec 22 19:51:13 client sshd[3101]: Failed password for invalid user labtest from 192.168.126.135 port 51101 ssh2
+Dec 22 19:51:16 client sshd[3102]: Failed password for invalid user labtest from 192.168.126.135 port 51102 ssh2
+Dec 22 19:51:19 client sshd[3103]: Failed password for invalid user labtest from 192.168.126.135 port 51103 ssh2
+Dec 22 19:51:22 client sshd[3104]: Failed password for invalid user labtest from 192.168.126.135 port 51104 ssh2
+Dec 22 19:51:25 client sshd[3105]: Failed password for invalid user labtest from 192.168.126.135 port 51105 ssh2
+Dec 22 19:51:28 client sshd[3106]: Failed password for invalid user labtest from 192.168.126.135 port 51106 ssh2
+Dec 22 19:51:31 client sshd[3107]: Failed password for invalid user labtest from 192.168.126.135 port 51107 ssh2
+Dec 22 19:51:34 client sshd[3108]: Failed password for invalid user labtest from 192.168.126.135 port 51108 ssh2
+Dec 22 19:51:37 client sshd[3109]: Failed password for invalid user labtest from 192.168.126.135 port 51109 ssh2
+Dec 22 19:51:40 client sshd[3110]: Failed password for invalid user labtest from 192.168.126.135 port 51110 ssh2
+Dec 22 19:51:43 client sshd[3111]: Failed password for invalid user labtest from 192.168.126.135 port 51111 ssh2
+Dec 22 19:51:46 client sshd[3112]: Failed password for invalid user labtest from 192.168.126.135 port 51112 ssh2
+Dec 22 19:51:49 client sshd[3113]: Failed password for invalid user labtest from 192.168.126.135 port 51113 ssh2
+Dec 22 19:51:52 client sshd[3114]: Failed password for invalid user labtest from 192.168.126.135 port 51114 ssh2
+Dec 22 19:52:05 client sshd[3200]: Failed password for invalid user labtest from 192.168.126.135 port 51200 ssh2
+Dec 22 19:52:08 client sshd[3201]: Failed password for invalid user labtest from 192.168.126.135 port 51201 ssh2
+Dec 22 19:52:11 client sshd[3202]: Failed password for invalid user labtest from 192.168.126.135 port 51202 ssh2
+Dec 22 19:52:14 client sshd[3203]: Failed password for invalid user labtest from 192.168.126.135 port 51203 ssh2
+Dec 22 19:52:17 client sshd[3204]: Failed password for invalid user labtest from 192.168.126.135 port 51204 ssh2
+Dec 22 19:52:20 client sshd[3205]: Failed password for invalid user labtest from 192.168.126.135 port 51205 ssh2
+Dec 22 19:52:23 client sshd[3206]: Failed password for invalid user labtest from 192.168.126.135 port 51206 ssh2
+Dec 22 19:52:26 client sshd[3207]: Failed password for invalid user labtest from 192.168.126.135 port 51207 ssh2
+Dec 22 19:52:29 client sshd[3208]: Failed password for invalid user labtest from 192.168.126.135 port 51208 ssh2
+Dec 22 19:52:32 client sshd[3209]: Failed password for invalid user labtest from 192.168.126.135 port 51209 ssh2
+Dec 22 19:52:35 client sshd[3210]: Failed password for invalid user labtest from 192.168.126.135 port 51210 ssh2
+Dec 22 19:52:38 client sshd[3211]: Failed password for invalid user labtest from 192.168.126.135 port 51211 ssh2
+Dec 22 19:52:41 client sshd[3212]: Failed password for invalid user labtest from 192.168.126.135 port 51212 ssh2
+Dec 22 19:52:44 client sshd[3213]: Failed password for invalid user labtest from 192.168.126.135 port 51213 ssh2
+Dec 22 19:52:47 client sshd[3214]: Failed password for invalid user labtest from 192.168.126.135 port 51214 ssh2
+Dec 22 19:53:01 client sudo: ugra-client : TTY=pts/0 ; PWD=/home/ugra-client ; USER=root ; COMMAND=/usr/bin/grep Failed password /var/log/auth.log
+192.168.126.135 - - [22/Dec/2026:19:54:00 +0545] "GET /admin HTTP/1.1" 404 153
+192.168.126.135 - - [22/Dec/2026:19:54:03 +0545] "GET /wp-login.php HTTP/1.1" 404 153
+192.168.126.135 - - [22/Dec/2026:19:54:06 +0545] "GET /wp-admin/ HTTP/1.1" 404 153
+192.168.126.135 - - [22/Dec/2026:19:54:09 +0545] "GET /.env HTTP/1.1" 404 153
+192.168.126.135 - - [22/Dec/2026:19:54:12 +0545] "GET /phpmyadmin/ HTTP/1.1" 404 153
+192.168.126.135 - - [22/Dec/2026:19:54:15 +0545] "GET /config.php HTTP/1.1" 404 153
+192.168.126.135 - - [22/Dec/2026:19:54:18 +0545] "GET /backup.zip HTTP/1.1" 404 153
+192.168.126.135 - - [22/Dec/2026:19:54:21 +0545] "GET /.git/config HTTP/1.1" 404 153
+192.168.126.135 - - [22/Dec/2026:19:54:24 +0545] "GET /shell.php HTTP/1.1" 404 153
+192.168.126.135 - - [22/Dec/2026:19:54:27 +0545] "GET /login HTTP/1.1" 404 153
+192.168.126.135 - - [22/Dec/2026:19:54:30 +0545] "GET /administrator HTTP/1.1" 404 153
+192.168.126.135 - - [22/Dec/2026:19:54:33 +0545] "GET /xmlrpc.php HTTP/1.1" 404 153
+192.168.126.135 - - [22/Dec/2026:19:54:36 +0545] "GET /wp-config.php HTTP/1.1" 404 153
+192.168.126.135 - - [22/Dec/2026:19:54:39 +0545] "GET /db.sql HTTP/1.1" 404 153
+192.168.126.135 - - [22/Dec/2026:19:54:42 +0545] "GET /test.php HTTP/1.1" 404 153
+192.168.126.135 - - [22/Dec/2026:19:55:01 +0545] "GET / HTTP/1.1" 200 612
+192.168.126.140 - - [22/Dec/2026:19:56:12 +0545] "GET /about HTTP/1.1" 200 840

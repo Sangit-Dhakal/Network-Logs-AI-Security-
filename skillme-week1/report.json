@@ -1,0 +1,46 @@
+{
+  "files": [
+    "sample-log.log"
+  ],
+  "parsed": {
+    "auth": 36,
+    "web": 20,
+    "ignored": 1
+  },
+  "findings": [
+    {
+      "type": "SSH brute force",
+      "ip": "192.168.126.135",
+      "minute": "Dec 22 19:51",
+      "count": 15,
+      "detail": "15 failed logins in one minute (users: labtest x31, ugra-client x3)"
+    },
+    {
+      "type": "SSH brute force",
+      "ip": "192.168.126.135",
+      "minute": "Dec 22 19:52",
+      "count": 15,
+      "detail": "15 failed logins in one minute (users: labtest x31, ugra-client x3)"
+    },
+    {
+      "type": "404 scanning",
+      "ip": "192.168.126.135",
+      "minute": "-",
+      "count": 15,
+      "detail": "15 x 404 across 15 distinct paths (e.g. /.env, /.git/config, /admin, /administrator, /backup.zip)"
+    }
+  ],
+  "suspicious_ips": [
+    {
+      "ip": "192.168.126.135",
+      "score": 65,
+      "reasons": [
+        "brute-force burst Dec 22 19:51 (15/min)",
+        "brute-force burst Dec 22 19:52 (15/min)",
+        "404 scan (15 hits, 15 paths)",
+        "sensitive-path probes: /.env, /.git/config, /admin, /administrator"
+      ],
+      "accepted_logins": 2
+    }
+  ]
+}

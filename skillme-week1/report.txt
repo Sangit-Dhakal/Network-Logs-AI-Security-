@@ -1,0 +1,26 @@
+====================================================================
+LOG THREAT REPORT  -  Sangit Dhakal (SkillMe Week 1)
+====================================================================
+Input            : sample-log.log
+Lines parsed     : 36 auth events, 20 web requests, 1 ignored
+Thresholds       : >10 failed logins/min = brute force, >=10 x 404 = scanning
+
+FLAGGED THREATS (3)
+--------------------------------------------------------------------
+[!] SSH brute force  192.168.126.135  Dec 22 19:51
+    15 failed logins in one minute (users: labtest x31, ugra-client x3)
+[!] SSH brute force  192.168.126.135  Dec 22 19:52
+    15 failed logins in one minute (users: labtest x31, ugra-client x3)
+[!] 404 scanning     192.168.126.135  -
+    15 x 404 across 15 distinct paths (e.g. /.env, /.git/config, /admin, /administrator, /backup.zip)
+
+SUSPICIOUS IPs (ranked by score)
+--------------------------------------------------------------------
+  192.168.126.135  score=65    accepted logins=2
+      - brute-force burst Dec 22 19:51 (15/min)
+      - brute-force burst Dec 22 19:52 (15/min)
+      - 404 scan (15 hits, 15 paths)
+      - sensitive-path probes: /.env, /.git/config, /admin, /administrator
+
+SUMMARY: 34 failed logins, 2 accepted logins, 3 flagged threat(s), 1 suspicious IP(s)
+====================================================================
