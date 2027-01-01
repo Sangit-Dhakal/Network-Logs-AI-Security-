@@ -1,93 +1,86 @@
-# SkillMe Week 1 — Log Parser / Threat Detection
+# Week 1 — LogSentry: Brute-force Login Detector
 
 **Sangit Dhakal** · BSc (Hons) Computer Science (Cyber Security), Forbes College with APU Malaysia
-Networking-first student, Chitwan, Nepal. Part-time alongside college.
 
-## What I built
+I built LogSentry, a Python log parser that flags SSH brute-force bursts, 404 scanning and suspicious IPs from Linux auth and web access logs — so repeated login attacks are visible in one summary instead of buried in raw log lines.
 
-`log_parser.py` — a Python script (standard library only, no installs) that reads
-Linux `auth.log` and Apache/Nginx combined access logs in one pass and flags:
+![LogSentry summary screenshot](terminal-screenshot.png)
 
-1. **SSH brute force** — more than 10 failed logins from one IP in one minute
-2. **404 scanning** — 10 or more HTTP 404 responses, or 10+ distinct missing
-   paths, from one IP
-3. **Suspicious IPs** — a combined score across brute-force bursts, 404 scans
-   and probes for sensitive paths (`/.env`, `/wp-admin`, `/phpmyadmin`, …),
-   ranked with the reasons listed
+## Setup
 
-It prints a clean summary report and can also write findings as JSON
-(`--json report.json`). Thresholds are flags, not hard-coded.
+No installs needed — Python 3 standard library only.
 
 ```bash
-python3 log_parser.py sample-log.log
-python3 log_parser.py /var/log/auth.log access.log --json report.json
+python3 logsentry.py sample_auth.log
+python3 logsentry.py /var/log/auth.log access.log --json report.json
 ```
 
-## Patterns detected in the sample
+## What it detects
 
-`sample-log.log` is a **synthetic sample, labelled as such in the file**. It
-mirrors the pattern of my real lab (below) and adds invented web lines so the
-404 detector can be demonstrated. Running the parser on it flags 3 threats,
-all from `192.168.126.135`:
+1. **SSH brute force** — more than 10 failed logins from one IP in one minute.
+   Risk: an attacker guessing passwords can eventually get in. Fix: strong
+   passwords/keys, disable password login where possible, rate-limit or
+   fail2ban, and alert on bursts like these.
+2. **404 scanning** — 10 or more HTTP 404 responses, or 10+ distinct missing
+   paths, from one IP. Risk: someone is mapping the site for exposed files
+   such as `/.env` or `/backup.zip`. Fix: remove sensitive files from the web
+   root, block or rate-limit scanners, and review what they probed.
+3. **Suspicious IPs** — a combined score across brute-force bursts, 404 scans
+   and sensitive-path probes, ranked with reasons, so the riskiest source is
+   reviewed first.
 
-- 15 failed SSH logins in the 19:51 minute and 15 more at 19:52, all for the
-  fake user `labtest` — a textbook brute-force burst
-- 15 × HTTP 404 across 15 distinct paths (`/.env`, `/.git/config`, `/admin`,
-  `/backup.zip`, …) — directory/endpoint scanning, not a human browsing
-- The same IP scores 65 and also has 2 accepted logins, which is exactly the
-  combination an analyst should look at first
+## Sample result
 
-Normal traffic in the sample (a second IP with ordinary 200s and one stray
-404, plus my own 3 mistyped passwords before a successful login) is not
-flagged. That distinction — burst vs. ordinary mistakes — is the point of a
-per-minute threshold.
+`sample_auth.log` is a **synthetic sample, labelled as such in the file**
+(63 lines). It mirrors the pattern of my real lab and adds invented web lines
+so the 404 detector can be demonstrated. Running LogSentry on it flags
+**3 threats**, all from `192.168.126.135`: 15 failed SSH logins at 19:51 and
+15 more at 19:52 for the fake user `labtest`, plus 15 × HTTP 404 across 15
+distinct paths. Summary: **34 failed logins, 2 accepted, 3 flagged threats,
+1 suspicious IP**. Normal traffic in the sample is not flagged — that
+distinction, burst vs. ordinary mistakes, is the point of a per-minute
+threshold.
 
 ## Real lab evidence behind it
 
-This is based on a two-VM lab I ran myself on **22 December 2026**: Kali Linux
+Based on a two-VM lab I ran myself on **22 December 2026**: Kali Linux
 (`192.168.126.135`) against my own Ubuntu VM (`192.168.126.132`), normal
-traffic first, then six Nmap rounds and six rounds of 15 failed SSH logins
-plus one test attempt for the fake user `labtest` — **91 fake-user failures**
-in total. No other system was touched.
+traffic first, then six Nmap rounds and six rounds of failed SSH logins plus
+one test attempt for the fake user `labtest` — **91 fake-user failures** in
+total. No other system was touched. Against that real `auth.log` (raw log not
+published; selected lines in `real-auth-evidence.txt`) the parser reported
+**94 failed logins** (91 `labtest` + 3 ordinary mistypes), **3 accepted**, and
+**6 brute-force bursts flagged**.
 
-I ran this parser against that real `auth.log` (raw log not published;
-selected lines are in `real-auth-evidence.txt`). It reported:
+## Problem I got stuck on
 
-- **94 failed logins** (91 `labtest` + 3 ordinary mistypes), **3 accepted**
-- **6 brute-force bursts flagged**, 15 failures in each of the minutes
-  19:51, 19:52, 19:54, 19:55, 19:56 and 19:57, all from `192.168.126.135`
+My first count was wrong: my own `sudo grep "Failed password"` commands also
+contain that phrase in the log, so a plain grep over-counted failures. I
+fixed the parser to count only real `sshd[...]` password lines, and to expand
+syslog `message repeated 2 times` lines so repeated failures are not
+under-counted.
 
-Two parsing details from that lab are built in:
+## Legal and ethical note
 
-- Only real `sshd[...]` password lines are counted. My own
-  `sudo grep "Failed password"` commands also contain that phrase, and a
-  plain grep over-counts because of them.
-- Syslog `message repeated 2 times` lines are expanded, so repeated failures
-  are not under-counted.
-
-The fuller project — 32 labelled per-minute windows, an Isolation Forest
-model (caught 1 of 4 held-out attacks) against a rule baseline (2 of 4, no
-false positives) — is public at
-https://github.com/Sangit-Dhakal/Network-Logs-AI-Security- . The honest lesson
-from it: clear rules beat a small-data model when the attack is loud and the
-pattern is known, which is why this Week 1 tool is rule-based.
+Only test systems you own or have written permission to test. All activity
+behind this project was done on my own isolated lab VMs; no college,
+employer or third-party system was scanned or logged into. The sample log is
+synthetic and labelled; the raw real `auth.log` is not published.
 
 ## Limitations
 
-- Thresholds are fixed rules; a slow attacker staying under 10 failures a
-  minute would not be flagged as a burst (their total still adds to the
-  suspicious-IP score).
+- Fixed thresholds: a slow attacker under 10 failures/minute is not flagged
+  as a burst, though their total still adds to the suspicious-IP score.
 - The 404 detector counts the whole file, not a time window.
-- It reads IPv4 combined-format web logs and classic syslog auth lines;
-  systemd-journal JSON and IPv6 would need new patterns.
+- IPv4 combined-format web logs and classic syslog auth lines only.
 
 ## Files
 
 | File | What it is |
 |---|---|
-| `log_parser.py` | The parser / detector |
-| `sample-log.log` | Synthetic sample log (labelled in-file) |
+| `logsentry.py` | The parser / detector |
+| `sample_auth.log` | Synthetic sample log, 63 lines (labelled in-file) |
+| `terminal-screenshot.png` | Summary screenshot on the sample |
 | `real-auth-evidence.txt` | Selected real lines from my 22 Dec 2026 lab |
-| `terminal-screenshot.png` | Parser output on the sample |
-| `report.txt` / `report.json` | Same output as text and JSON |
-| `linkedin-caption.md` | Draft post caption (not posted) |
+| `report.txt` / `report.json` | Sample output as text and JSON |
+| `log_parser.py` / `sample-log.log` | Earlier names, kept for existing links |
